@@ -1,0 +1,73 @@
+package edu.yeditepe.comp301.vehicle.entity;
+
+import jakarta.persistence.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+import jakarta.validation.constraints.*;
+
+import java.util.*;
+
+@Entity
+public class Vehicle {
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+    @NotBlank
+    @Column(nullable = false, unique = true)
+    private String plateNumber;
+
+    @NotBlank
+    @Column(nullable = false)
+    private String brand;
+
+    @NotBlank
+    @Column(nullable = false)
+    private String model;
+
+    @NotNull
+    @Min(1900)
+    @Column(nullable = false)
+    private Integer productionYear;
+
+    @ManyToOne(optional = false)
+    @JoinColumn(name = "customer_id", nullable = false)
+    private Customer customer;
+
+    @JsonIgnore
+    @OneToMany(mappedBy = "vehicle")
+    private List<ServiceAppointment> appointments = new ArrayList<>();
+
+    protected Vehicle() {
+    }
+
+    public Vehicle(String p, String b, String m, Integer y, Customer c) {
+        plateNumber = p;
+        brand = b;
+        model = m;
+        productionYear = y;
+        customer = c;
+    }
+
+    public Long getId() {
+        return id;
+    }
+
+    public String getPlateNumber() {
+        return plateNumber;
+    }
+
+    public String getBrand() {
+        return brand;
+    }
+
+    public String getModel() {
+        return model;
+    }
+
+    public Integer getProductionYear() {
+        return productionYear;
+    }
+
+    public Customer getCustomer() {
+        return customer;
+    }
+}
